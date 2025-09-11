@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Management - Employee Management System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="css/employees.css" rel="stylesheet" />
+    <link href="css/connectionStatus.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-building"></i>
+                Employee Management
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="employees.html">
+                            <i class="bi bi-people"></i> Employees
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="users.html">
+                            <i class="bi bi-person-gear"></i> Users
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i>
+                            <span id="navUserName">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-0">Employee Management</h1>
+                        <p class="text-muted mb-0">Manage your organization's employees</p>
+                    </div>
+                    <button class="btn btn-primary" id="addEmployeeBtn">
+                        <i class="bi bi-person-plus"></i> Add Employee
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon bg-primary">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <div class="ms-3">
+                                <div class="stat-value" id="totalEmployeesCount">0</div>
+                                <div class="stat-label">Total Employees</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon bg-success">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+                            <div class="ms-3">
+                                <div class="stat-value" id="activeEmployeesCount">0</div>
+                                <div class="stat-label">Active</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon bg-warning">
+                                <i class="bi bi-person-x"></i>
+                            </div>
+                            <div class="ms-3">
+                                <div class="stat-value" id="inactiveEmployeesCount">0</div>
+                                <div class="stat-label">Inactive</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="stat-icon bg-info">
+                                <i class="bi bi-currency-dollar"></i>
+                            </div>
+                            <div class="ms-3">
+                                <div class="stat-value" id="avgSalaryCount">$0</div>
+                                <div class="stat-label">Avg Salary</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="employeeSearch" class="form-label">Search Employees</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="employeeSearch" 
+                                   placeholder="Search by name, email, or document...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="departmentFilter" class="form-label">Department</label>
+                        <select class="form-select" id="departmentFilter">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="statusFilter" class="form-label">Status</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary" id="clearFiltersBtn" title="Clear Filters">
+                                <i class="bi bi-x-circle"></i>
+                            </button>
+                            <button class="btn btn-outline-primary" id="refreshEmployeesBtn" title="Refresh">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employees Table -->
+        <div class="card">
+            <div class="card-body">
+                <!-- Loading Indicator -->
+                <div id="employeesLoading" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Loading employees...</p>
+                </div>
+
+                <!-- Employees Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover" id="employeesTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Employee</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Hire Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                            <!-- Employee rows will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div id="employeesPagination" class="mt-3">
+                    <!-- Pagination will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div class="modal fade" id="employeeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="employeeModalLabel">Add New Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="employeeForm">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required maxlength="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required maxlength="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="documentNumber" class="form-label">Document Number *</label>
+                                <input type="text" class="form-control" id="documentNumber" name="documentNumber" required maxlength="50">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required maxlength="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" maxlength="20">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="departmentId" class="form-label">Department *</label>
+                                <select class="form-select" id="departmentId" name="departmentId" required>
+                                    <option value="">Select Department</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="salary" class="form-label">Salary *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" id="salary" name="salary" required min="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="hireDate" class="form-label">Hire Date *</label>
+                                <input type="date" class="form-control" id="hireDate" name="hireDate" required>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="isActive" name="isActive" checked>
+                                    <label class="form-check-label" for="isActive">
+                                        Active Employee
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="3" maxlength="500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> Save Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/userService.js"></script>
+    <script src="js/connectionStatus.js"></script>
+    <script src="js/departmentService.js"></script>
+    <script src="js/employeeService.js"></script>
+    <script src="js/employeeManager.js"></script>
+    
+    <script>
+        // Authentication check
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Starting initialization');
+            
+            // Check if all required services are loaded
+            console.log('userService available:', typeof userService);
+            console.log('employeeService available:', typeof employeeService);
+            console.log('departmentService available:', typeof departmentService);
+            console.log('connectionStatus available:', typeof connectionStatus);
+            
+            if (!userService) {
+                console.error('userService not available');
+                return;
+            }
+            
+            // Debug authentication details
+            console.log('=== AUTHENTICATION DEBUG ===');
+            console.log('isAuthenticated():', userService.isAuthenticated());
+            console.log('Token:', localStorage.getItem('authToken'));
+            console.log('Token expiry:', localStorage.getItem('tokenExpiry'));
+            console.log('Demo mode:', localStorage.getItem('demoMode'));
+            console.log('User info:', localStorage.getItem('userInfo'));
+            console.log('Request headers:', userService.getHeaders());
+            console.log('=== END DEBUG ===');
+            
+            if (!userService.isAuthenticated()) {
+                console.log('User not authenticated, redirecting to login');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            console.log('User is authenticated');
+            
+            // Update navigation with user info
+            const user = userService.getCurrentUser();
+            console.log('Current user:', user);
+            
+            if (user) {
+                const navUserName = document.getElementById('navUserName');
+                if (navUserName) {
+                    navUserName.textContent = user.firstName || user.username;
+                }
+            }
+            
+            // Initialize connection status safely
+            try {
+                if (window.connectionStatus && typeof window.connectionStatus.init === 'function') {
+                    console.log('Initializing connection status');
+                    window.connectionStatus.init();
+                } else {
+                    console.warn('Connection status not available or init method missing');
+                }
+            } catch (error) {
+                console.warn('Connection status initialization failed:', error);
+            }
+            
+            // Check if employeeManager will be initialized
+            const employeesTableBody = document.getElementById('employeesTableBody');
+            console.log('Employee table body element found:', !!employeesTableBody);
+            
+            if (!employeesTableBody) {
+                console.error('Employee table body not found - employeeManager will not initialize');
+            }
+        });
+        
+        // Logout function
+        function logout() {
+            userService.logout();
+            window.location.href = 'login.html';
+        }
+        
+        // Debug function to test API directly
+        window.testEmployeeAPI = async function() {
+            console.log('=== TESTING EMPLOYEE API ===');
+            try {
+                const headers = userService.getHeaders();
+                console.log('Using headers:', headers);
+                
+                const response = await fetch('http://localhost:5051/api/employees?page=1&pageSize=10', {
+                    method: 'GET',
+                    headers: headers
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', Object.fromEntries(response.headers.entries()));
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Response data:', data);
+                } else {
+                    const errorText = await response.text();
+                    console.log('Error response:', errorText);
+                }
+            } catch (error) {
+                console.error('API test error:', error);
+            }
+            console.log('=== END API TEST ===');
+        };
+    </script>
+</body>
+</html>

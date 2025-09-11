@@ -1,0 +1,618 @@
+﻿/**
+ * Employee Manager - Handles Employee Management UI and interactions
+ */
+class EmployeeManager {
+    constructor() {
+        this.currentPage = 1;
+        this.pageSize = 10;
+        this.searchTerm = '';
+        this.departmentFilter = '';
+        this.statusFilter = '';
+        this.employees = []; // Initialize as empty array           
+        this.departments = [];
+        this.totalCount = 0;
+        this.editingEmployeeId = null;
+        
+        this.initializeEventListeners();
+        this.loadDepartments();
+        this.loadEmployees();
+    }
+
+    initializeEventListeners() {
+        // Search functionality
+        const searchInput = document.getElementById('employeeSearch');
+        if (searchInput) {
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    this.searchTerm = e.target.value;
+                    this.currentPage = 1;
+                    this.loadEmployees();
+                }, 300);
+            });
+        }
+
+        // Filter functionality
+        const departmentFilter = document.getElementById('departmentFilter');
+        if (departmentFilter) {
+            departmentFilter.addEventListener('change', (e) => {
+                this.departmentFilter = e.target.value;
+                this.currentPage = 1;
+                this.loadEmployees();
+            });
+        }
+
+        const statusFilter = document.getElementById('statusFilter');
+        if (statusFilter) {
+            statusFilter.addEventListener('change', (e) => {
+                this.statusFilter = e.target.value;
+                this.currentPage = 1;
+                this.loadEmployees();
+            });
+        }
+
+        // Add employee button
+        const addEmployeeBtn = document.getElementById('addEmployeeBtn');
+        if (addEmployeeBtn) {
+            addEmployeeBtn.addEventListener('click', () => this.showEmployeeModal());
+        }
+
+        // Employee form submission
+        const employeeForm = document.getElementById('employeeForm');
+        if (employeeForm) {
+            employeeForm.addEventListener('submit', (e) => this.handleEmployeeSubmit(e));
+        }
+
+        // Modal close events
+        const employeeModal = document.getElementById('employeeModal');
+        if (employeeModal) {
+            employeeModal.addEventListener('hidden.bs.modal', () => this.resetForm());
+        }
+
+        // Refresh button
+        const refreshBtn = document.getElementById('refreshEmployeesBtn');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', () => this.loadEmployees());
+        }
+
+        // Clear filters button
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        if (clearFiltersBtn) {
+            clearFiltersBtn.addEventListener('click', () => this.clearFilters());
+        }
+    }
+
+    async loadDepartments() {
+        try {
+            console.log('Loading departments...');
+            
+            if (!departmentService) {
+                console.error('departmentService not available');
+                throw new Error('Department service not available');
+            }
+            
+            this.departments = await departmentService.getDepartments();
+            console.log('Departments loaded:', this.departments);
+            this.populateDepartmentDropdowns();
+        } catch (error) {
+            console.error('Error loading departments:', error);
+            this.showToast('Error loading departments: ' + error.message, 'error');
+            
+            // Use demo departments as fallback
+            console.log('Using demo departments as fallback');
+            this.departments = departmentService ? departmentService.getDemoDepartments() : [];
+            console.log('Demo departments:', this.departments);
+            this.populateDepartmentDropdowns();
+        }
+    }
+
+    populateDepartmentDropdowns() {
+        // Populate filter dropdown
+        const departmentFilter = document.getElementById('departmentFilter');
+        if (departmentFilter) {
+            departmentFilter.innerHTML = '<option value="">All Departments</option>';
+            this.departments.forEach(dept => {
+                if (dept.isActive) {
+                    departmentFilter.innerHTML += `<option value="${dept.id}">${dept.name}</option>`;
+                }
+            });
+        }
+
+        // Populate form dropdown
+        const departmentSelect = document.getElementById('departmentId');
+        if (departmentSelect) {
+            departmentSelect.innerHTML = '<option value="">Select Department</option>';
+            this.departments.forEach(dept => {
+                if (dept.isActive) {
+                    departmentSelect.innerHTML += `<option value="${dept.id}">${dept.name}</option>`;
+                }
+            });
+        }
+    }
+
+    async loadEmployees() {
+        try {
+            console.log('Loading employees...');
+            this.showLoading(true);
+            
+            const result = await employeeService.getEmployees(
+                this.currentPage, 
+                this.pageSize, 
+                this.searchTerm,
+                this.departmentFilter,
+                this.statusFilter
+            );
+            
+            console.log('Employee service result:', result);
+            
+            // Ensure employees is always an array
+            this.employees = Array.isArray(result.employees) ? result.employees : [];
+            this.totalCount = result.totalCount || 0;
+            
+            console.log('Processed employees:', this.employees);
+            console.log('Total count:', this.totalCount);
+            
+            // If we have a total count but no employees, try demo data
+            if (this.employees.length === 0 && this.totalCount > 0) {
+                console.log('API returned count but no employees, trying demo data');
+                const demoResult = employeeService.getDemoEmployees(
+                    this.currentPage, 
+                    this.pageSize, 
+                    this.searchTerm,
+                    this.departmentFilter,
+                    this.statusFilter
+                );
+                this.employees = demoResult.employees || [];
+                this.totalCount = demoResult.totalCount || 0;
+                
+                console.log('Using demo employees:', this.employees);
+                
+                // Show notification that we're using demo data
+                this.showToast('API returned no employee data. Showing demo data instead.', 'info');
+            }
+            
+            this.renderEmployees();
+            this.renderPagination();
+            this.updateStatistics();
+            
+        } catch (error) {
+            console.error('Error loading employees:', error);
+            
+            // Try demo data as fallback
+            try {
+                console.log('Trying demo data as fallback');
+                const demoResult = employeeService.getDemoEmployees(
+                    this.currentPage, 
+                    this.pageSize, 
+                    this.searchTerm,
+                    this.departmentFilter,
+                    this.statusFilter
+                );
+                this.employees = demoResult.employees || [];
+                this.totalCount = demoResult.totalCount || 0;
+                
+                console.log('Demo data loaded:', demoResult);
+                this.showToast('API unavailable. Showing demo data.', 'warning');
+                
+                this.renderEmployees();
+                this.renderPagination();
+                this.updateStatistics();
+            } catch (demoError) {
+                console.error('Error loading demo data:', demoError);
+                this.showToast('Error loading employees: ' + error.message, 'error');
+                
+                // Set empty arrays as final fallback
+                this.employees = [];
+                this.totalCount = 0;
+                this.renderEmployees();
+                this.renderPagination();
+                this.updateStatistics();
+            }
+        } finally {
+            this.showLoading(false);
+        }
+    }
+
+    renderEmployees() {
+        const tbody = document.getElementById('employeesTableBody');
+        if (!tbody) return;
+
+        if (!Array.isArray(this.employees) || this.employees.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center py-4">
+                        <div class="text-muted">
+                            <i class="bi bi-person-x fs-1"></i>
+                            <p class="mt-2">No employees found</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = this.employees.map(employee => `
+            <tr>
+                <td>${employee.id}</td>
+                <td>
+                    <div class="d-flex align-items-center">
+                        <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2">
+                            ${this.getInitials(employee.firstName, employee.lastName)}
+                        </div>
+                        <div>
+                            <div class="fw-medium">${employee.firstName} ${employee.lastName}</div>
+                            <small class="text-muted">${employee.documentNumber}</small>
+                        </div>
+                    </div>
+                </td>
+                <td>${employee.email}</td>
+                <td>${employee.phone || 'N/A'}</td>
+                <td>${employee.department ? employee.department.name : 'N/A'}</td>
+                <td>$${this.formatCurrency(employee.salary)}</td>
+                <td>
+                    <small class="text-muted">
+                        ${new Date(employee.hireDate).toLocaleDateString()}
+                    </small>
+                </td>
+                <td>
+                    <span class="badge ${employee.isActive ? 'bg-success' : 'bg-secondary'}">
+                        ${employee.isActive ? 'Active' : 'Inactive'}
+                    </span>
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" onclick="employeeManager.editEmployee(${employee.id})" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-outline-${employee.isActive ? 'warning' : 'success'}" 
+                                onclick="employeeManager.toggleEmployeeStatus(${employee.id})" 
+                                title="${employee.isActive ? 'Deactivate' : 'Activate'}">
+                            <i class="bi bi-${employee.isActive ? 'pause' : 'play'}"></i>
+                        </button>
+                        <button class="btn btn-outline-danger" onclick="employeeManager.deleteEmployee(${employee.id})" title="Delete">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    renderPagination() {
+        const paginationContainer = document.getElementById('employeesPagination');
+        if (!paginationContainer) return;
+
+        const totalPages = Math.ceil(this.totalCount / this.pageSize);
+        
+        if (totalPages <= 1) {
+            paginationContainer.innerHTML = '';
+            return;
+        }
+
+        let paginationHTML = '<nav><ul class="pagination pagination-sm justify-content-center">';
+        
+        // Previous button
+        paginationHTML += `
+            <li class="page-item ${this.currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="employeeManager.goToPage(${this.currentPage - 1})">Previous</a>
+            </li>
+        `;
+        
+        // Page numbers
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= this.currentPage - 2 && i <= this.currentPage + 2)) {
+                paginationHTML += `
+                    <li class="page-item ${i === this.currentPage ? 'active' : ''}">
+                        <a class="page-link" href="#" onclick="employeeManager.goToPage(${i})">${i}</a>
+                    </li>
+                `;
+            } else if (i === this.currentPage - 3 || i === this.currentPage + 3) {
+                paginationHTML += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+            }
+        }
+        
+        // Next button
+        paginationHTML += `
+            <li class="page-item ${this.currentPage === totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="employeeManager.goToPage(${this.currentPage + 1})">Next</a>
+            </li>
+        `;
+        
+        paginationHTML += '</ul></nav>';
+        paginationContainer.innerHTML = paginationHTML;
+    }
+
+    goToPage(page) {
+        const totalPages = Math.ceil(this.totalCount / this.pageSize);
+        if (page >= 1 && page <= totalPages) {
+            this.currentPage = page;
+            this.loadEmployees();
+        }
+    }
+
+    showEmployeeModal(employee = null) {
+        this.editingEmployeeId = employee ? employee.id : null;
+        const modal = new bootstrap.Modal(document.getElementById('employeeModal'));
+        
+        // Update modal title
+        const modalTitle = document.getElementById('employeeModalLabel');
+        modalTitle.textContent = employee ? 'Edit Employee' : 'Add New Employee';
+        
+        // Fill form if editing
+        if (employee) {
+            document.getElementById('firstName').value = employee.firstName;
+            document.getElementById('lastName').value = employee.lastName;
+            document.getElementById('documentNumber').value = employee.documentNumber;
+            document.getElementById('email').value = employee.email;
+            document.getElementById('phone').value = employee.phone || '';
+            document.getElementById('departmentId').value = employee.departmentId;
+            document.getElementById('salary').value = employee.salary;
+            document.getElementById('hireDate').value = employee.hireDate.split('T')[0];
+            document.getElementById('isActive').checked = employee.isActive;
+            document.getElementById('notes').value = employee.notes || '';
+        } else {
+            this.resetForm();
+            // Set default hire date to today
+            document.getElementById('hireDate').value = new Date().toISOString().split('T')[0];
+        }
+        
+        modal.show();
+    }
+
+    async handleEmployeeSubmit(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(e.target);
+        const employeeData = {
+            firstName: formData.get('firstName'),
+            lastName: formData.get('lastName'),
+            documentNumber: formData.get('documentNumber'),
+            email: formData.get('email'),
+            phone: formData.get('phone') || null,
+            departmentId: parseInt(formData.get('departmentId')),
+            salary: parseFloat(formData.get('salary')),
+            hireDate: formData.get('hireDate'),
+            isActive: formData.get('isActive') === 'on',
+            notes: formData.get('notes') || null
+        };
+
+        try {
+            this.showLoading(true);
+            
+            if (this.editingEmployeeId) {
+                await employeeService.updateEmployee(this.editingEmployeeId, employeeData);
+                this.showToast('Employee updated successfully', 'success');
+            } else {
+                await employeeService.createEmployee(employeeData);
+                this.showToast('Employee created successfully', 'success');
+            }
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('employeeModal'));
+            modal.hide();
+            
+            this.loadEmployees();
+            
+        } catch (error) {
+            console.error('Error saving employee:', error);
+            this.showToast('Error saving employee: ' + error.message, 'error');
+        } finally {
+            this.showLoading(false);
+        }
+    }
+
+    async editEmployee(employeeId) {
+        try {
+            const employee = await employeeService.getEmployee(employeeId);
+            this.showEmployeeModal(employee);
+        } catch (error) {
+            console.error('Error loading employee:', error);
+            this.showToast('Error loading employee: ' + error.message, 'error');
+        }
+    }
+
+    async toggleEmployeeStatus(employeeId) {
+        try {
+            await employeeService.toggleEmployeeStatus(employeeId);
+            this.showToast('Employee status updated successfully', 'success');
+            this.loadEmployees();
+        } catch (error) {
+            console.error('Error toggling employee status:', error);
+            this.showToast('Error updating employee status: ' + error.message, 'error');
+        }
+    }
+
+    async deleteEmployee(employeeId) {
+        const employee = this.employees.find(emp => emp.id === employeeId);
+        if (!employee) return;
+
+        if (confirm(`Are you sure you want to delete employee "${employee.firstName} ${employee.lastName}"? This action cannot be undone.`)) {
+            try {
+                await employeeService.deleteEmployee(employeeId);
+                this.showToast('Employee deleted successfully', 'success');
+                this.loadEmployees();
+            } catch (error) {
+                console.error('Error deleting employee:', error);
+                this.showToast('Error deleting employee: ' + error.message, 'error');
+            }
+        }
+    }
+
+    clearFilters() {
+        this.searchTerm = '';
+        this.departmentFilter = '';
+        this.statusFilter = '';
+        this.currentPage = 1;
+        
+        document.getElementById('employeeSearch').value = '';
+        document.getElementById('departmentFilter').value = '';
+        document.getElementById('statusFilter').value = '';
+        
+        this.loadEmployees();
+    }
+
+    async updateStatistics() {
+        // For demo mode or when we have limited data, calculate from current employees
+        const totalEmployees = this.totalCount;
+        
+        // If we're in demo mode or have all data loaded, calculate accurate statistics
+        if (this.employees.length > 0) {
+            // For small datasets, get all employees to calculate accurate statistics
+            if (this.totalCount <= 20) {
+                try {
+                    const allEmployeesResult = await employeeService.getEmployees(1, this.totalCount || 100, '', '', '');
+                    const allEmployees = allEmployeesResult.employees || this.employees;
+                    
+                    const activeEmployees = allEmployees.filter(emp => emp.isActive).length;
+                    const inactiveEmployees = allEmployees.filter(emp => !emp.isActive).length;
+                    const avgSalary = allEmployees.length > 0 
+                        ? allEmployees.reduce((sum, emp) => sum + emp.salary, 0) / allEmployees.length 
+                        : 0;
+
+                    this.updateStatisticsDisplay(totalEmployees, activeEmployees, inactiveEmployees, avgSalary);
+                } catch (error) {
+                    console.warn('Could not load all employees for statistics, using current page data');
+                    this.updateStatisticsFromCurrentPage();
+                }
+            } else {
+                // For larger datasets, use current page data
+                this.updateStatisticsFromCurrentPage();
+            }
+        } else {
+            // No employees loaded
+            this.updateStatisticsDisplay(0, 0, 0, 0);
+        }
+    }
+
+    updateStatisticsFromCurrentPage() {
+        const totalEmployees = this.totalCount;
+        const activeEmployees = Array.isArray(this.employees) 
+            ? this.employees.filter(emp => emp.isActive).length 
+            : 0;
+        const inactiveEmployees = Array.isArray(this.employees) 
+            ? this.employees.filter(emp => !emp.isActive).length 
+            : 0;
+        
+        // Calculate average salary from current page
+        const avgSalary = Array.isArray(this.employees) && this.employees.length > 0 
+            ? this.employees.reduce((sum, emp) => sum + emp.salary, 0) / this.employees.length 
+            : 0;
+
+        this.updateStatisticsDisplay(totalEmployees, activeEmployees, inactiveEmployees, avgSalary);
+    }
+
+    updateStatisticsDisplay(total, active, inactive, avgSalary) {
+        const totalElement = document.getElementById('totalEmployeesCount');
+        const activeElement = document.getElementById('activeEmployeesCount');
+        const inactiveElement = document.getElementById('inactiveEmployeesCount');
+        const avgSalaryElement = document.getElementById('avgSalaryCount');
+
+        if (totalElement) totalElement.textContent = total;
+        if (activeElement) activeElement.textContent = active;
+        if (inactiveElement) inactiveElement.textContent = inactive;
+        if (avgSalaryElement) avgSalaryElement.textContent = '$' + this.formatCurrency(avgSalary);
+    }
+
+    resetForm() {
+        const form = document.getElementById('employeeForm');
+        if (form) {
+            form.reset();
+        }
+        this.editingEmployeeId = null;
+    }
+
+    getInitials(firstName, lastName) {
+        const first = firstName ? firstName.charAt(0) : '';
+        const last = lastName ? lastName.charAt(0) : '';
+        return (first + last).toUpperCase();
+    }
+
+    formatCurrency(amount) {
+        if (isNaN(amount) || amount === null || amount === undefined) {
+            return '0';
+        }
+        return new Intl.NumberFormat('en-US', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        }).format(amount);
+    }
+
+    showLoading(show) {
+        const loadingElement = document.getElementById('employeesLoading');
+        const tableElement = document.getElementById('employeesTable');
+        
+        if (loadingElement && tableElement) {
+            loadingElement.style.display = show ? 'block' : 'none';
+            tableElement.style.display = show ? 'none' : 'table';
+        }
+    }
+
+    showToast(message, type = 'info') {
+        // Create toast element
+        const toastContainer = document.getElementById('toastContainer') || this.createToastContainer();
+        
+        const toastId = 'toast-' + Date.now();
+        const toastHTML = `
+            <div id="${toastId}" class="toast align-items-center text-white bg-${type === 'error' ? 'danger' : type === 'success' ? 'success' : 'primary'} border-0" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        `;
+        
+        toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+        
+        const toastElement = document.getElementById(toastId);
+        const toast = new bootstrap.Toast(toastElement);
+        toast.show();
+        
+        // Remove toast element after it's hidden
+        toastElement.addEventListener('hidden.bs.toast', () => {
+            toastElement.remove();
+        });
+    }
+
+    createToastContainer() {
+        const container = document.createElement('div');
+        container.id = 'toastContainer';
+        container.className = 'toast-container position-fixed top-0 end-0 p-3';
+        container.style.zIndex = '1055';
+        document.body.appendChild(container);
+        return container;
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('EmployeeManager: DOM loaded, checking for table body');
+    
+    const employeesTableBody = document.getElementById('employeesTableBody');
+    console.log('Employee table body found:', !!employeesTableBody);
+    
+    if (employeesTableBody) {
+        console.log('Initializing EmployeeManager');
+        
+        // Check if required services are available
+        if (typeof employeeService === 'undefined') {
+            console.error('employeeService not available');
+            return;
+        }
+        
+        if (typeof departmentService === 'undefined') {
+            console.error('departmentService not available');
+            return;
+        }
+        
+        try {
+            window.employeeManager = new EmployeeManager();
+            console.log('EmployeeManager initialized successfully');
+        } catch (error) {
+            console.error('Failed to initialize EmployeeManager:', error);
+        }
+    } else {
+        console.log('Employee table body not found, skipping EmployeeManager initialization');
+    }
+});

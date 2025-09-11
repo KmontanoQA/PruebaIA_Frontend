@@ -1,0 +1,322 @@
+﻿/**
+ * Employee Service - Handles all Employee-related API calls
+ */
+class EmployeeService {
+    constructor() {
+        this.baseUrl = API_CONFIG.BACKEND.BASE_URL;
+        this.endpoints = API_CONFIG.ENDPOINTS.EMPLOYEES;
+    }
+
+    // Get all employees with pagination and search
+    async getEmployees(page = 1, pageSize = 10, search = '', departmentId = '', isActive = '') {
+        try {
+            const params = new URLSearchParams({
+                page: page.toString(),
+                pageSize: pageSize.toString()
+            });
+
+            if (search) params.append('search', search);
+            if (departmentId) params.append('departmentId', departmentId);
+            if (isActive !== '') params.append('isActive', isActive);
+
+            const response = await fetch(`${this.baseUrl}${this.endpoints.BASE}?${params}`, {
+                headers: userService.getHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch employees');
+            }
+
+            const data = await response.json();
+            const totalCount = response.headers.get('X-Total-Count');
+            
+            return {
+                employees: data,
+                totalCount: totalCount ? parseInt(totalCount) : data.length
+            };
+        } catch (error) {
+            console.error('Get employees error:', error);
+            
+            // Return demo data if API is unavailable
+            if (error.message.includes('Failed to fetch') || userService.demoMode) {
+                return this.getDemoEmployees(page, pageSize, search, departmentId, isActive);
+            }
+            
+            throw error;
+        }
+    }
+
+    // Get employee by ID
+    async getEmployee(id) {
+        try {
+            const response = await fetch(`${this.baseUrl}${this.endpoints.BASE}/${id}`, {
+                headers: userService.getHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error('Employee not found');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Get employee error:', error);
+            
+            if (error.message.includes('Failed to fetch') || userService.demoMode) {
+                return this.getDemoEmployee(id);
+            }
+            
+            throw error;
+        }
+    }
+
+    // Create new employee
+    async createEmployee(employeeData) {
+        try {
+            const response = await fetch(`${this.baseUrl}${this.endpoints.BASE}`, {
+                method: 'POST',
+                headers: userService.getHeaders(),
+                body: JSON.stringify(employeeData)
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || 'Failed to create employee');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Create employee error:', error);
+            
+            if (error.message.includes('Failed to fetch') || userService.demoMode) {
+                return this.createDemoEmployee(employeeData);
+            }
+            
+            throw error;
+        }
+    }
+
+    // Update employee
+    async updateEmployee(id, employeeData) {
+        try {
+            const response = await fetch(`${this.baseUrl}${this.endpoints.BASE}/${id}`, {
+                method: 'PUT',
+                headers: userService.getHeaders(),
+                body: JSON.stringify(employeeData)
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || 'Failed to update employee');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Update employee error:', error);
+            
+            if (error.message.includes('Failed to fetch') || userService.demoMode) {
+                return this.updateDemoEmployee(id, employeeData);
+            }
+            
+            throw error;
+        }
+    }
+
+    // Delete employee
+    async deleteEmployee(id) {
+        try {
+            const response = await fetch(`${this.baseUrl}${this.endpoints.BASE}/${id}`, {
+                method: 'DELETE',
+                headers: userService.getHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to delete employee');
+            }
+
+            return true;
+        } catch (error) {
+            console.error('Delete employee error:', error);
+            
+            if (error.message.includes('Failed to fetch') || userService.demoMode) {
+                return this.deleteDemoEmployee(id);
+            }
+            
+            throw error;
+        }
+    }
+
+    // Toggle employee status
+    async toggleEmployeeStatus(id) {
+        try {
+            const response = await fetch(`${this.baseUrl}${this.endpoints.TOGGLE_STATUS(id)}`, {
+                method: 'PATCH',
+                headers: userService.getHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to toggle employee status');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Toggle employee status error:', error);
+            
+            if (error.message.includes('Failed to fetch') || userService.demoMode) {
+                return this.toggleDemoEmployeeStatus(id);
+            }
+            
+            throw error;
+        }
+    }
+
+    // Demo data methods
+    getDemoEmployees(page = 1, pageSize = 10, search = '', departmentId = '', isActive = '') {
+        const demoEmployees = [
+            {
+                id: 1,
+                firstName: 'Juan',
+                lastName: 'Pérez',
+                documentNumber: '12345678',
+                email: 'juan.perez@demo.com',
+                phone: '555-0101',
+                salary: 50000,
+                hireDate: '2023-01-15',
+                terminationDate: null,
+                isActive: true,
+                notes: 'Excellent performance',
+                departmentId: 1,
+                department: { id: 1, name: 'IT', description: 'Information Technology' },
+                createdAt: '2023-01-15T08:00:00Z',
+                updatedAt: null
+            },
+            {
+                id: 2,
+                firstName: 'María',
+                lastName: 'García',
+                documentNumber: '87654321',
+                email: 'maria.garcia@demo.com',
+                phone: '555-0102',
+                salary: 45000,
+                hireDate: '2023-02-01',
+                terminationDate: null,
+                isActive: true,
+                notes: 'Great team player',
+                departmentId: 2,
+                department: { id: 2, name: 'HR', description: 'Human Resources' },
+                createdAt: '2023-02-01T08:00:00Z',
+                updatedAt: null
+            },
+            {
+                id: 3,
+                firstName: 'Carlos',
+                lastName: 'López',
+                documentNumber: '11223344',
+                email: 'carlos.lopez@demo.com',
+                phone: '555-0103',
+                salary: 55000,
+                hireDate: '2022-11-10',
+                terminationDate: null,
+                isActive: false,
+                notes: 'On leave',
+                departmentId: 1,
+                department: { id: 1, name: 'IT', description: 'Information Technology' },
+                createdAt: '2022-11-10T08:00:00Z',
+                updatedAt: '2023-06-15T10:30:00Z'
+            },
+            {
+                id: 4,
+                firstName: 'Ana',
+                lastName: 'Martínez',
+                documentNumber: '44332211',
+                email: 'ana.martinez@demo.com',
+                phone: '555-0104',
+                salary: 48000,
+                hireDate: '2023-03-20',
+                terminationDate: null,
+                isActive: true,
+                notes: 'New hire, showing promise',
+                departmentId: 3,
+                department: { id: 3, name: 'Finance', description: 'Financial Department' },
+                createdAt: '2023-03-20T08:00:00Z',
+                updatedAt: null
+            }
+        ];
+
+        // Apply filters
+        let filteredEmployees = demoEmployees;
+
+        if (search) {
+            const searchLower = search.toLowerCase();
+            filteredEmployees = filteredEmployees.filter(emp => 
+                emp.firstName.toLowerCase().includes(searchLower) ||
+                emp.lastName.toLowerCase().includes(searchLower) ||
+                emp.email.toLowerCase().includes(searchLower) ||
+                emp.documentNumber.includes(search)
+            );
+        }
+
+        if (departmentId) {
+            filteredEmployees = filteredEmployees.filter(emp => emp.departmentId === parseInt(departmentId));
+        }
+
+        if (isActive !== '') {
+            filteredEmployees = filteredEmployees.filter(emp => emp.isActive === (isActive === 'true'));
+        }
+
+        // Apply pagination
+        const startIndex = (page - 1) * pageSize;
+        const endIndex = startIndex + pageSize;
+        const paginatedEmployees = filteredEmployees.slice(startIndex, endIndex);
+
+        return {
+            employees: paginatedEmployees,
+            totalCount: filteredEmployees.length
+        };
+    }
+
+    getDemoEmployee(id) {
+        const demoData = this.getDemoEmployees(1, 100);
+        const employee = demoData.employees.find(emp => emp.id === parseInt(id));
+        
+        if (!employee) {
+            throw new Error('Employee not found');
+        }
+        
+        return employee;
+    }
+
+    createDemoEmployee(employeeData) {
+        const newEmployee = {
+            id: Date.now(), // Simple ID generation for demo
+            ...employeeData,
+            createdAt: new Date().toISOString(),
+            updatedAt: null
+        };
+        
+        return newEmployee;
+    }
+
+    updateDemoEmployee(id, employeeData) {
+        return {
+            id: parseInt(id),
+            ...employeeData,
+            updatedAt: new Date().toISOString()
+        };
+    }
+
+    deleteDemoEmployee(id) {
+        return true;
+    }
+
+    toggleDemoEmployeeStatus(id) {
+        const employee = this.getDemoEmployee(id);
+        return {
+            ...employee,
+            isActive: !employee.isActive,
+            updatedAt: new Date().toISOString()
+        };
+    }
+}
+
+// Create global instance
+window.employeeService = new EmployeeService();

@@ -1,0 +1,149 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\js\\config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\js\\config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\js\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\js\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\js\\employeeservice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\js\\employeeservice.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\employees.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\employees.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\js\\employeemanager.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\js\\employeemanager.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\css\\employees.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\css\\employees.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\js\\connectionstatus.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\js\\connectionstatus.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|c:\\employeemanagementapi\\employeemanagment.frontend\\employeemanagment.frontend\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{054F14BB-A912-4D83-B4C0-56BB1897DC14}|EmployeeManagment.Frontend\\EmployeeManagment.Frontend.csproj|solutionrelative:employeemanagment.frontend\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "config.js",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\config.js",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\js\\config.js",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\config.js",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\js\\config.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-11T06:34:55.8Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\index.html",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\index.html",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\index.html",
+              "ViewState": "AgIAAPwAAAAAAAAAAOBvwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-09-11T06:34:27.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "dashboard.js",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\dashboard.js",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\js\\dashboard.js",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\dashboard.js",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\js\\dashboard.js",
+              "ViewState": "AgIAAIQBAAAAAAAAAAAewAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-11T06:30:38.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "employeeService.js",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\employeeService.js",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\js\\employeeService.js",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\employeeService.js",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\js\\employeeService.js",
+              "ViewState": "AgIAAAACAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-11T05:14:49.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "connectionStatus.js",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\connectionStatus.js",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\js\\connectionStatus.js",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\connectionStatus.js",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\js\\connectionStatus.js",
+              "ViewState": "AgIAAKMAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-11T05:13:18.476Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "employees.html",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\employees.html",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\employees.html",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\employees.html",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\employees.html",
+              "ViewState": "AgIAAEYBAAAAAAAAAAAWwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-09-11T05:09:31.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "employeeManager.js",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\employeeManager.js",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\js\\employeeManager.js",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\js\\employeeManager.js",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\js\\employeeManager.js",
+              "ViewState": "AgIAAJcCAAAAAAAAAAAgwAoAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-11T05:09:03.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "employees.css",
+              "DocumentMoniker": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\css\\employees.css",
+              "RelativeDocumentMoniker": "EmployeeManagment.Frontend\\wwwroot\\css\\employees.css",
+              "ToolTip": "C:\\EmployeeManagementAPI\\EmployeeManagment.Frontend\\EmployeeManagment.Frontend\\wwwroot\\css\\employees.css",
+              "RelativeToolTip": "EmployeeManagment.Frontend\\wwwroot\\css\\employees.css",
+              "ViewState": "AgIAADMBAAAAAAAAAAAiwAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-09-11T05:08:23.778Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
